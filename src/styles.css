@@ -1,0 +1,442 @@
+/* Dino — site de venda. Tipografia: DynaPuff (a mesma da logo) nos títulos, Figtree no texto. */
+:root {
+  --tinta: #1e1838;
+  --tinta-2: #3a335c;
+  --lavanda: #9db2ee;
+  --lavanda-clara: #c9d6fa;
+  --ouro: #f5c451;
+  --ouro-escuro: #d9952a;
+  --creme: #fbf6ec;
+  --creme-2: #f3e6cf;
+  --terra: #2b1d15;
+  --nav-h: 72px;
+  --raio: 28px;
+  --titulo: "DynaPuff", "Figtree", system-ui, sans-serif;
+  --texto: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+body {
+  margin: 0;
+  font-family: var(--texto);
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--creme);
+  /* enquanto o 3D carrega (ou se não houver 3D): céu em cima, terra embaixo */
+  background:
+    linear-gradient(180deg, #6fb6ee 0, #cfeaff 78vh, #7cc35e 78vh, #5f9e44 84vh, #6b4428 84vh, #4a2f1f 220vh, #2b1d15 100%);
+  overflow-x: hidden;
+}
+img { max-width: 100%; height: auto; }
+a { color: inherit; }
+h1, h2 { font-family: var(--titulo); font-weight: 600; letter-spacing: -0.01em; margin: 0; }
+h2 { font-size: clamp(1.6rem, 2.3vw, 2.25rem); line-height: 1.1; color: #fff6e4; max-width: 22ch; }
+h3 { font-size: 1rem; line-height: 1.3; margin: 0 0 .2rem; font-weight: 700; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+p { margin: 0; }
+
+.pular { position: fixed; left: 12px; top: -60px; z-index: 50; background: var(--ouro); color: var(--tinta); padding: 10px 16px; border-radius: 12px; font-weight: 700; }
+.pular:focus { top: 12px; }
+
+#cena { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100lvh; display: block; z-index: 0; }
+#sem-3d { position: fixed; left: 6vw; bottom: 6vh; width: min(26vw, 300px); z-index: 0; pointer-events: none; }
+
+:focus-visible { outline: 3px solid var(--ouro); outline-offset: 3px; border-radius: 10px; }
+
+/* ---------------------------------------------------------------- vidro líquido */
+.vidro {
+  position: relative;
+  border-radius: var(--raio);
+  background:
+    radial-gradient(120% 80% at 10% 0%, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0) 55%),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.05) 60%, rgba(255, 255, 255, 0.09));
+  -webkit-backdrop-filter: blur(20px) saturate(1.6) brightness(0.92);
+  backdrop-filter: blur(20px) saturate(1.6) brightness(0.92);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    inset 1px 0 0 rgba(255, 255, 255, 0.25),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 0 40px rgba(255, 255, 255, 0.05),
+    0 24px 60px rgba(12, 6, 2, 0.45);
+  isolation: isolate;
+}
+/* borda que brilha como vidro: mais forte em cima à esquerda */
+.vidro::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.1) 35%, rgba(255, 255, 255, 0.05) 65%, rgba(255, 236, 190, 0.55));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+.vidro-ceu {
+  color: var(--tinta);
+  background:
+    radial-gradient(120% 90% at 12% 0%, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 60%),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.28));
+  -webkit-backdrop-filter: blur(16px) saturate(1.5);
+  backdrop-filter: blur(16px) saturate(1.5);
+  box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(255, 255, 255, 0.4), 0 24px 50px rgba(30, 60, 110, 0.22);
+}
+
+/* ---------------------------------------------------------------- navegação */
+.nav {
+  position: fixed;
+  z-index: 20;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1180px, calc(100% - 24px));
+  height: var(--nav-h);
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 0 12px 0 20px;
+  border-radius: 999px;
+  color: var(--tinta);
+  background: rgba(255, 255, 255, 0.55);
+  -webkit-backdrop-filter: blur(16px) saturate(1.6);
+  backdrop-filter: blur(16px) saturate(1.6);
+  box-shadow: inset 0 1px 0 #fff, 0 10px 30px rgba(20, 30, 60, 0.18);
+  transition: background 0.4s ease, color 0.4s ease;
+}
+.nav.escura { background: rgba(32, 22, 16, 0.55); color: var(--creme); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 10px 30px rgba(0, 0, 0, 0.35); }
+.nav-logo { display: flex; align-items: center; }
+.nav-logo img { width: 154px; height: auto; display: block; }
+.nav-links { display: flex; gap: 2px; margin: 0 auto; }
+.nav-links a { text-decoration: none; font-weight: 600; font-size: 0.95rem; padding: 8px 13px; border-radius: 999px; transition: background 0.2s; }
+.nav-links a:hover { background: rgba(255, 255, 255, 0.35); }
+.nav.escura .nav-links a:hover { background: rgba(255, 255, 255, 0.12); }
+
+/* ---------------------------------------------------------------- botões (no estilo balão da logo) */
+.btn {
+  --sombra: var(--tinta);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font: 700 1.02rem/1 var(--texto);
+  color: var(--tinta);
+  text-decoration: none;
+  background: linear-gradient(180deg, #ffd978, var(--ouro));
+  border: 2.5px solid var(--tinta);
+  border-radius: 999px;
+  padding: 15px 26px 14px;
+  box-shadow: 0 4px 0 var(--sombra), inset 0 2px 0 rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 6px 0 var(--sombra), inset 0 2px 0 rgba(255, 255, 255, 0.6); }
+.btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--sombra), inset 0 2px 0 rgba(255, 255, 255, 0.6); }
+.btn-pequeno { padding: 11px 20px 10px; font-size: 0.95rem; }
+.btn-fantasma { background: rgba(255, 255, 255, 0.5); }
+.btn-largo { width: 100%; }
+
+/* ---------------------------------------------------------------- seções */
+main { position: relative; z-index: 1; }
+.secao {
+  position: relative;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 0.42fr) minmax(0, 0.58fr);
+  align-items: center;
+  gap: clamp(16px, 3vw, 48px);
+  padding: calc(var(--nav-h) + 32px) clamp(20px, 5vw, 80px) 32px;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+.secao-direita { grid-template-columns: minmax(0, 0.62fr) minmax(0, 0.38fr); }
+.lugar-dino { height: 64vh; min-height: 300px; align-self: center; position: relative; }
+.secao > .painel { width: 100%; max-width: 580px; }
+.secao:not(.secao-direita) > .painel { justify-self: start; }
+.secao-direita > .painel { justify-self: end; }
+.painel { padding: clamp(22px, 2.3vw, 34px); }
+
+/* hero */
+.secao-hero { padding-bottom: 18vh; }
+.secao > .hero-painel { max-width: 560px; justify-self: end; }
+.hero-logo { display: block; width: min(360px, 80%); margin: 0 0 14px -6px; }
+.hero-painel h1 { font-size: clamp(1.85rem, 2.9vw, 2.7rem); line-height: 1.08; color: var(--tinta); }
+.hero-sub { margin-top: 12px; font-size: 1.04rem; color: var(--tinta-2); max-width: 50ch; }
+.ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.nota { margin-top: 12px; font-size: 0.88rem; opacity: 0.8; }
+.carregando { position: absolute; left: 50%; bottom: 8%; transform: translateX(-50%); white-space: nowrap; font-weight: 600; color: var(--tinta); background: rgba(255, 255, 255, 0.6); padding: 8px 14px; border-radius: 999px; font-size: 0.9rem; }
+
+/* você fala, o Dino faz: a conversa em balões */
+.destaque { margin-top: 10px; font-size: 1.04rem; color: #fff1da; max-width: 46ch; }
+.conversa { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 12px; }
+.conversa li { display: grid; gap: 6px; }
+.fala { display: grid; grid-template-columns: 3.4em 1fr; column-gap: 12px; font-size: 1rem; line-height: 1.4; }
+.quem { font-family: var(--titulo); font-weight: 600; color: var(--ouro); }
+.conversa { gap: 9px; }
+
+/* como funciona */
+.pontos { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 16px; }
+.pontos li { display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: start; }
+.pontos svg { width: 44px; height: 44px; padding: 8px; border-radius: 12px; background: rgba(245, 196, 81, 0.16); fill: none; stroke: var(--ouro); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.pontos h3 { color: var(--ouro); }
+.pontos p { font-size: 0.95rem; color: #efe2cc; }
+
+/* custo */
+.comparacao { width: 100%; margin: 18px 0 18px; border-collapse: collapse; font-size: 0.93rem; }
+.comparacao th, .comparacao td { text-align: left; padding: 9px 10px; border-top: 1px solid rgba(255, 255, 255, 0.16); vertical-align: top; }
+.comparacao thead th { border-top: 0; font-weight: 600; font-size: 0.82rem; color: #d9cbb3; }
+.comparacao tbody th { font-weight: 600; color: #d9cbb3; width: 18%; }
+.comparacao td:last-child { color: var(--ouro); font-weight: 600; }
+
+/* o túnel: a seção fica presa enquanto o Dino atravessa */
+.secao-presa { display: block; height: 210vh; padding: 0; max-width: none; }
+.presa { position: sticky; top: 0; height: 100vh; display: flex; align-items: center; justify-content: center; padding: calc(var(--nav-h) + 24px) 4vw 24px; }
+.tarefas { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 18px; }
+.tarefas li {
+  display: grid;
+  grid-template-columns: 38px 1fr;
+  column-gap: 12px;
+  align-items: start;
+}
+.tarefas h3 { align-self: center; }
+.tarefas p { grid-column: 2; }
+.tarefas svg { grid-row: span 2; width: 38px; height: 38px; fill: none; stroke: var(--ouro); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.tarefas p { font-size: 0.9rem; color: #efe2cc; line-height: 1.45; }
+
+/* conexões e plano */
+.grupos { display: grid; gap: 16px; margin-top: 18px; }
+.grupos h3 { color: #d9cbb3; font-size: 0.92rem; font-weight: 600; }
+.chips { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.chips li { padding: 7px 14px; border-radius: 999px; background: rgba(255, 255, 255, 0.1); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28); font-weight: 600; font-size: 0.95rem; }
+.plano { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 18px; margin-top: 18px; }
+.plano-cartao { padding: 20px; border-radius: 22px; background: linear-gradient(160deg, rgba(255, 216, 120, 0.2), rgba(255, 255, 255, 0.06)); box-shadow: inset 0 0 0 1.5px rgba(245, 196, 81, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.4); }
+.plano-cartao h3 { font-family: var(--titulo); font-weight: 500; font-size: 1.15rem; }
+.preco { font-family: var(--titulo); font-weight: 600; font-size: 1.9rem; color: var(--ouro); line-height: 1.15; margin-top: 6px; }
+.preco.em-breve { font-size: 1.2rem; }
+.preco-nota { font-size: 0.9rem; color: #d9cbb3; }
+.inclui { list-style: none; padding: 0; margin: 12px 0 16px; display: grid; gap: 6px; }
+.inclui li { padding-left: 24px; position: relative; font-size: 0.93rem; }
+.inclui li::before { content: ""; position: absolute; left: 2px; top: 0.45em; width: 12px; height: 7px; border-left: 2.5px solid var(--ouro); border-bottom: 2.5px solid var(--ouro); transform: rotate(-45deg); }
+.requisitos { padding: 6px 2px; }
+.requisitos h3 { color: var(--ouro); }
+.requisitos ul { margin: 8px 0 0; padding-left: 1.1em; display: grid; gap: 5px; color: #efe2cc; font-size: 0.92rem; }
+
+/* dúvidas */
+.faq { margin-top: 16px; display: grid; gap: 8px; }
+.faq details { border-radius: 14px; background: rgba(255, 255, 255, 0.07); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16); }
+.faq summary { cursor: pointer; list-style: none; padding: 12px 48px 12px 18px; font-weight: 700; font-size: 0.96rem; position: relative; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: 20px; top: 50%; transform: translateY(-50%); font: 600 1.5rem/1 var(--titulo); color: var(--ouro); transition: transform 0.2s; }
+.faq details[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+.faq details p { padding: 0 18px 14px; color: #efe2cc; font-size: 0.94rem; }
+
+/* rodapé */
+.rodape { position: relative; z-index: 1; background: #170f0a; color: #e9dcc5; padding: 48px clamp(20px, 5vw, 80px) 32px; box-shadow: 0 -1px 0 rgba(255, 255, 255, 0.06); }
+.rodape-topo { max-width: 1280px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
+.rodape-topo img { width: 162px; }
+.rodape nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+.rodape nav a { text-decoration: none; font-weight: 600; opacity: 0.85; }
+.rodape nav a:hover { opacity: 1; text-decoration: underline; }
+.rodape-fino { max-width: 1280px; margin: 28px auto 0; font-size: 0.85rem; opacity: 0.6; }
+
+/* cadastro */
+dialog#registro { width: min(480px, calc(100% - 24px)); padding: 0; border: 0; max-height: calc(100vh - 24px); overflow: auto; }
+dialog#registro::backdrop { background: rgba(14, 8, 4, 0.55); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+.registro-form { padding: 32px 28px 26px; display: grid; gap: 14px; position: relative; }
+.registro-form h2 { color: var(--tinta); font-size: 1.8rem; padding-right: 30px; }
+.registro-sub { color: var(--tinta-2); margin-top: -4px; }
+.registro-form label { display: grid; gap: 6px; font-weight: 600; font-size: 0.95rem; }
+.registro-form input:not([type="radio"]):not([type="checkbox"]), .registro-form select {
+  font: 500 1rem var(--texto); color: var(--tinta); padding: 12px 14px; border-radius: 14px;
+  border: 1.5px solid rgba(30, 24, 56, 0.25); background: rgba(255, 255, 255, 0.85);
+}
+.registro-form fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.registro-form legend { font-weight: 600; font-size: 0.95rem; margin-bottom: 6px; width: 100%; }
+.registro-form .opcao { display: flex; align-items: flex-start; gap: 8px; font-weight: 500; }
+.registro-form .opcao input { margin-top: 0.3em; accent-color: var(--tinta); width: 17px; height: 17px; }
+.registro-msg { min-height: 1.4em; font-weight: 600; color: var(--tinta); }
+.registro-msg.erro { color: #a12a1c; }
+.fechar { position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(30, 24, 56, 0.08); color: var(--tinta); font-size: 1.6rem; line-height: 1; cursor: pointer; }
+.fechar:hover { background: rgba(30, 24, 56, 0.16); }
+.registro-ok { text-align: center; padding: 10px 0 4px; }
+.registro-ok h2 { margin-bottom: 8px; }
+
+/* ---------------------------------------------------------------- telas menores */
+@media (max-width: 1100px) {
+  .nav-links a { padding: 8px 9px; font-size: 0.9rem; }
+  .plano { grid-template-columns: 1fr; }
+  .requisitos { display: none; }
+  .tarefas { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 860px) {
+  :root { --nav-h: 60px; }
+  .nav { gap: 10px; padding-left: 14px; }
+  .nav-links { display: none; }
+  .nav .btn { margin-left: auto; }
+  .nav-logo img { width: 114px; }
+  .secao, .secao-direita { grid-template-columns: 1fr; padding: calc(var(--nav-h) + 24px) 16px 24px; align-items: start; align-content: start; gap: 12px; }
+  .secao > .painel { justify-self: stretch; max-width: none; }
+  .lugar-dino { height: 30vh; min-height: 190px; width: 48%; align-self: auto; }
+  .secao-direita .lugar-dino { order: -1; margin-left: auto; }
+  .secao-hero .lugar-dino { order: -1; }
+  .hero-logo { width: min(236px, 62%); margin-bottom: 6px; }
+  .hero-painel { background: linear-gradient(160deg, rgba(255, 255, 255, 0.9), rgba(246, 250, 255, 0.8)); }
+  .hero-painel h1 { font-size: 1.65rem; }
+  .hero-sub { font-size: 0.97rem; }
+  .ctas .btn { padding: 12px 18px 11px; font-size: 0.95rem; }
+  .painel { padding: 18px; border-radius: 22px; }
+  h2 { font-size: 1.45rem; }
+  .fala { font-size: 0.9rem; line-height: 1.34; grid-template-columns: 3.2em 1fr; column-gap: 8px; }
+  .conversa { gap: 6px; margin-top: 10px; }
+  .destaque { font-size: 0.92rem; margin-top: 6px; }
+  .pontos { gap: 12px; margin-top: 14px; }
+  .pontos li { grid-template-columns: 34px 1fr; gap: 10px; }
+  .pontos svg { width: 34px; height: 34px; padding: 6px; }
+  .pontos p { font-size: 0.9rem; }
+  .comparacao { font-size: 0.86rem; margin: 12px 0; }
+  .comparacao th, .comparacao td { padding: 7px 6px; }
+  .comparacao tbody th { width: auto; }
+  .secao-presa { height: auto; padding: 0; }
+  .presa { position: static; height: auto; display: block; padding: 0 16px; }
+  .presa::before { content: ""; display: block; height: calc(var(--nav-h) + 24px + 30vh + 12px); }
+  .presa::after { content: ""; display: block; height: 45vh; }   /* espaço para ele atravessar */
+  .tarefas { grid-template-columns: repeat(2, 1fr); gap: 8px 10px; margin-top: 10px; }
+  .tarefas li { grid-template-columns: 26px 1fr; column-gap: 7px; align-items: center; }
+  .tarefas svg { width: 26px; height: 26px; grid-row: auto; }
+  .tarefas h3 { font-size: 0.88rem; margin: 0; }
+  .tarefas p { grid-column: 1 / -1; font-size: 0.8rem; line-height: 1.32; margin-top: 2px; }
+  .grupos { gap: 12px; margin-top: 12px; }
+  .chips li { padding: 6px 12px; font-size: 0.88rem; }
+  .plano-cartao { padding: 16px; }
+  .inclui { margin: 8px 0 12px; }
+  .faq { gap: 6px; margin-top: 12px; }
+  .faq summary { padding: 10px 40px 10px 14px; font-size: 0.9rem; }
+}
+@media (max-width: 860px) and (max-height: 720px) {
+  .lugar-dino { height: 25vh; min-height: 150px; }
+  .presa::before { height: calc(var(--nav-h) + 24px + 25vh + 12px); }
+  .hero-logo { width: min(186px, 54%); }
+  .hero-painel h1 { font-size: 1.45rem; }
+  .hero-sub { font-size: 0.9rem; }
+  .nota { display: none; }
+  /* em celular baixo, cada parada mostra o essencial para caber na tela */
+  .conversa li:nth-child(n+5), .comparacao tbody tr:nth-child(4), #custo .btn { display: none; }
+  .tarefas p { display: none; }
+  .tarefas li { padding: 10px; }
+  .inclui { gap: 3px; margin: 6px 0 10px; }
+  .inclui li { font-size: 0.86rem; }
+  .plano-cartao { padding: 12px 14px; }
+}
+@media (max-height: 760px) and (min-width: 861px) {
+  .secao { padding-top: calc(var(--nav-h) + 22px); padding-bottom: 20px; }
+  .tarefas li { padding: 11px 13px; }
+  .tarefas p { font-size: 0.86rem; }
+  .tarefas svg { width: 24px; height: 24px; margin-bottom: 3px; }
+  .conversa { gap: 6px; }
+  .hero-logo { width: min(298px, 70%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn, .nav, .faq summary::after { transition: none; }
+}
+
+/* no túnel o vidro é mais limpo: dá para ver o Dino passando por trás */
+.presa .vidro {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.03) 55%, rgba(255, 255, 255, 0.07));
+  -webkit-backdrop-filter: blur(5px) saturate(1.35);
+  backdrop-filter: blur(5px) saturate(1.35);
+}
+.presa .tarefas li {
+  background: rgba(26, 15, 9, 0.5);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+.presa h2 { text-shadow: 0 2px 14px rgba(20, 10, 4, 0.55); }
+
+/* ---------------------------------------------------------------- painéis de terra
+   Sem 3D: um fundo escuro para dar para ler. Com 3D (html.terra-3d): o painel some e o texto é
+   desenhado em relevo na própria terra pela cena. O texto continua aqui, transparente, para
+   leitores de tela, busca e para copiar. Nada muda de tamanho entre os dois modos. */
+.terra { border-radius: 26px; background: linear-gradient(170deg, rgba(58, 36, 20, 0.86), rgba(26, 15, 8, 0.9)); box-shadow: inset 0 1px 0 rgba(255, 220, 160, 0.18), 0 10px 30px rgba(0, 0, 0, 0.35); color: #fff1da; }
+.terra h2 { color: #fff6e4; }
+.terra h3, .terra p, .terra li, .terra td, .terra th, .terra summary { font-weight: 600; }
+.terra .destaque, .terra p, .terra td { color: #f3e4c9; }
+/* letra em relevo precisa ser um pouco maior para ler bem */
+.terra .destaque { font-size: 1.08rem; }
+.terra .fala, .terra .pontos p, .terra .requisitos ul, .terra .faq summary, .terra .faq details p { font-size: 1rem; }
+.terra .tarefas p, .terra .inclui li, .terra .comparacao { font-size: 0.97rem; }
+.terra .tarefas h3, .terra .pontos h3 { font-size: 1.06rem; }
+html.terra-3d.estilo-terra .terra { background: none; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+html.terra-3d.estilo-terra .terra *:not(.btn) { color: transparent !important; text-shadow: none !important; }
+html.terra-3d.estilo-terra .terra ::selection { color: #fff6e4; background: rgba(30, 18, 8, 0.8); }
+html.terra-3d.estilo-terra .terra svg[data-fossil], html.terra-3d.estilo-terra .terra .inclui li::before { visibility: hidden; }
+html.terra-3d.estilo-terra .terra .chips li, html.terra-3d.estilo-terra .terra .faq details, html.terra-3d.estilo-terra .terra .plano-cartao { background: none; box-shadow: none; }
+html.terra-3d.estilo-terra .terra .comparacao th, html.terra-3d.estilo-terra .terra .comparacao td { border-top-color: transparent; }
+html.terra-3d.estilo-terra .terra .faq summary::after { color: #ffe3a8 !important; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6) !important; }
+html.terra-3d.estilo-terra .terra .btn-fantasma { color: #fff1da !important; border-color: rgba(255, 236, 200, 0.75); background: rgba(30, 18, 8, 0.35); }
+
+/* letras grandes na terra: o tamanho acompanha a altura da tela (cada parada continua cabendo) */
+@media (min-width: 861px) {
+  .secao > .painel.terra { max-width: 720px; }
+  .terra h2 { font-size: clamp(2rem, 4.9vh, 3.3rem); max-width: 19ch; }
+  .terra h3, .terra .tarefas h3, .terra .pontos h3, .terra .grupos h3, .terra .requisitos h3 { font-size: clamp(1.12rem, 2.55vh, 1.5rem); }
+  .terra .plano-cartao h3 { font-size: clamp(1.2rem, 2.8vh, 1.6rem); }
+  .terra p, .terra li, .terra td, .terra th, .terra summary, .terra .destaque, .terra .fala, .terra .pontos p,
+  .terra .tarefas p, .terra .inclui li, .terra .comparacao, .terra .requisitos ul, .terra .faq summary, .terra .faq details p { font-size: clamp(1rem, 2.2vh, 1.32rem); }
+  .terra .comparacao thead th { font-size: clamp(0.9rem, 1.8vh, 1.1rem); }
+  .terra .preco { font-size: clamp(1.6rem, 3.8vh, 2.5rem); }
+  .terra .nota { font-size: clamp(0.92rem, 1.9vh, 1.1rem); }
+  .terra .tarefas { gap: clamp(10px, 1.8vh, 18px) 26px; }
+  .terra .tarefas li { grid-template-columns: clamp(38px, 5.4vh, 52px) 1fr; }
+  .terra .tarefas svg { width: clamp(38px, 5.4vh, 52px); height: clamp(38px, 5.4vh, 52px); }
+  .terra .pontos li { grid-template-columns: clamp(44px, 6vh, 56px) 1fr; }
+  .terra .pontos svg { width: clamp(44px, 6vh, 56px); height: clamp(44px, 6vh, 56px); }
+  .terra .conversa { gap: clamp(8px, 1.4vh, 14px); }
+  .terra .chips li { padding: 0.35em 0.85em; }
+  .terra .faq summary { padding: 0.7em 3em 0.7em 1.1em; }
+}
+@media (max-width: 860px) {
+  .terra .destaque, .terra .fala, .terra .pontos p, .terra .requisitos ul, .terra .faq summary, .terra .faq details p { font-size: 0.93rem; }
+  .terra .tarefas p, .terra .inclui li { font-size: 0.86rem; }
+  .terra .comparacao { font-size: 0.86rem; }
+  .terra .tarefas h3, .terra .pontos h3 { font-size: 0.95rem; }
+}
+
+/* ---------------------------------------------------------------- estilos para comparar
+   vidro: cartão de vidro escuro, cor de terra, em todas as paradas embaixo da terra.
+   misto: o título grande em relevo na terra e o resto no cartão de vidro escuro. */
+html.estilo-vidro .terra, html.estilo-misto .terra .cartao {
+  position: relative;
+  color: #f6e8d0;
+  background:
+    radial-gradient(120% 80% at 10% 0%, rgba(255, 210, 150, 0.16), rgba(255, 210, 150, 0) 55%),
+    linear-gradient(160deg, rgba(70, 44, 24, 0.66), rgba(28, 17, 9, 0.74) 65%, rgba(40, 24, 12, 0.7));
+  -webkit-backdrop-filter: blur(18px) saturate(1.3);
+  backdrop-filter: blur(18px) saturate(1.3);
+  box-shadow: inset 0 1px 0 rgba(255, 228, 185, 0.38), inset 0 -1px 0 rgba(255, 228, 185, 0.08), 0 24px 60px rgba(6, 3, 1, 0.55);
+  isolation: isolate;
+}
+/* borda que brilha como vidro, quente (luz do lampião) */
+html.estilo-vidro .terra::before, html.estilo-misto .terra .cartao::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; pointer-events: none;
+  background: linear-gradient(135deg, rgba(255, 226, 170, 0.7), rgba(255, 226, 170, 0.08) 35%, rgba(255, 226, 170, 0.04) 65%, rgba(245, 196, 81, 0.5));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+}
+html.estilo-misto .terra { background: none; box-shadow: none; padding: 0; }
+html.estilo-misto .terra .cartao { border-radius: 26px; padding: clamp(20px, 2.4vw, 32px); margin-top: clamp(12px, 2vh, 22px); }
+html.estilo-misto .terra > .cartao > :first-child { margin-top: 0; }
+html.terra-3d.estilo-misto .terra h2 { color: transparent; text-shadow: none; }
+html.estilo-misto .terra h2 { font-size: clamp(2.3rem, 5.8vh, 3.8rem); }
+:is(html.estilo-vidro .terra, html.estilo-misto .terra .cartao) :is(h2, h3) { color: #fff4e0; }
+:is(html.estilo-vidro .terra, html.estilo-misto .terra .cartao) :is(p, li, td, summary, .destaque, .fala) { color: #f1e2c8; }
+:is(html.estilo-vidro .terra, html.estilo-misto .terra .cartao) :is(.quem, .pontos h3, .requisitos h3, .comparacao td:last-child, .preco) { color: var(--ouro); }
+:is(html.estilo-vidro .terra, html.estilo-misto .terra .cartao) :is(.grupos h3, .comparacao thead th, .comparacao tbody th, .nota) { color: #d6c3a4; }
+:is(html.estilo-vidro .terra, html.estilo-misto .terra .cartao) svg { stroke: var(--ouro); background: rgba(245, 196, 81, 0.13); }
+:is(html.estilo-vidro .terra, html.estilo-misto .terra .cartao) .chips li { background: rgba(255, 240, 215, 0.08); box-shadow: inset 0 0 0 1px rgba(255, 228, 185, 0.3); color: #f6e8d0; }
+:is(html.estilo-vidro .terra, html.estilo-misto .terra .cartao) .faq details { background: rgba(255, 240, 215, 0.06); box-shadow: inset 0 1px 0 rgba(255, 228, 185, 0.16); }
+:is(html.estilo-vidro .terra, html.estilo-misto .terra .cartao) .comparacao :is(th, td) { border-top-color: rgba(255, 228, 185, 0.16); }
+:is(html.estilo-vidro .terra, html.estilo-misto .terra .cartao) .plano-cartao { background: linear-gradient(160deg, rgba(255, 216, 120, 0.18), rgba(255, 255, 255, 0.04)); box-shadow: inset 0 0 0 1.5px rgba(245, 196, 81, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.25); }
+:is(html.estilo-vidro .terra, html.estilo-misto .terra .cartao) .btn-fantasma { color: #fff1da; border-color: rgba(255, 236, 200, 0.75); background: rgba(30, 18, 8, 0.35); }

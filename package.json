@@ -1,0 +1,24 @@
+{
+  "name": "dino-site",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Site de venda do Dino: Vite + TypeScript + Three.js (o Dino em 3D descendo de elevador pela terra).",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource/dynapuff": "^5.2.0",
+    "@fontsource/figtree": "^5.2.0",
+    "@pixiv/three-vrm": "^3.6.1",
+    "lenis": "^1.3.30",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.187.0",
+    "typescript": "^5.9.0",
+    "vite": "^8.4.4"
+  }
+}

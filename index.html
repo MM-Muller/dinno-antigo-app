@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dinno</title>
+  <meta name="description" content="O Dinno é um assistente que você comanda pela voz: lê e-mails, cuida da agenda, pesquisa, usa o computador e programa. Para Mac e Windows, com a IA que você já assina." />
+  <meta name="theme-color" content="#7cc3f4" />
+  <link rel="icon" type="image/png" sizes="64x64" href="icons/dino-64.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/dino-32.png" />
+  <link rel="apple-touch-icon" href="icons/dino-180.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Dinno — seu funcionário pessoal por voz" />
+  <meta property="og:description" content="Você fala, o Dinno faz. E-mails, agenda, pesquisa, computador e código, no Mac e no Windows." />
+  <meta property="og:image" content="og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preload" href="personagem/Dino.vrm" as="fetch" crossorigin />
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- o mundo em 3D (céu, grama, terra, elevadores e o Dinno) fica atrás de tudo -->
+  <canvas id="cena" aria-hidden="true"></canvas>
+  <div id="sem-3d" hidden>
+    <img src="personagem/dino.png" alt="" width="352" height="520" />
+  </div>
+
+  <header class="nav">
+    <a class="nav-logo" href="#topo" aria-label="Dinno, voltar ao início">
+      <img src="marca/dinno-logo-claro.webp" alt="Dinno" width="186" height="56" />
+    </a>
+    <nav class="nav-links" aria-label="Seções">
+      <a href="#sobre">Como funciona</a>
+      <a href="#faz">O que ele faz</a>
+      <a href="#conexoes">Conexões</a>
+      <a href="#preco">Preço</a>
+      <a href="#duvidas">Dúvidas</a>
+    </nav>
+    <button class="btn btn-pequeno" type="button" data-registrar>Registrar</button>
+  </header>
+
+  <main id="conteudo">
+    <!-- Parada 0: na superfície, céu e grama -->
+    <section id="topo" class="secao secao-hero" data-parada="0" data-lado="E" data-gestos="acenar,apontar,apresentar">
+      <div class="lugar-dino" aria-hidden="true"></div>
+      <div class="painel vidro vidro-ceu hero-painel">
+        <img class="hero-logo" src="marca/dinno-logo-claro.webp" alt="Dinno" width="520" height="156" />
+        <h1>Contrate um dinossauro para cuidar da sua rotina.</h1>
+        <p class="hero-sub">Um assistente que você comanda pela voz. Ele lê seus e-mails, cuida da agenda, pesquisa, usa o computador e programa, por bem menos que um funcionário.</p>
+        <div class="ctas">
+          <a class="btn" href="#preco" data-cta-principal>Quero o meu Dinno</a>
+          <a class="btn btn-fantasma" href="#sobre">Ver como funciona</a>
+        </div>
+        <p class="nota">Funciona no Mac e no Windows, com a IA que você já assina.</p>
+      </div>
+    </section>
+
+    <!-- Parada 1: o Dinno desce de elevador. Das paradas embaixo da terra, o texto vira relevo na própria terra -->
+    <section id="sobre" class="secao" data-parada="1" data-lado="E" data-gestos="apresentar,apontar">
+      <div class="lugar-dino" aria-hidden="true"></div>
+      <div class="painel terra">
+        <h2>Você fala. O Dinno faz.</h2>
+        <div class="cartao">
+        <p class="destaque">Chame “Dinno” e peça como pediria a uma pessoa. Ele faz e responde falando.</p>
+        <ol class="conversa" aria-label="Exemplo de conversa">
+          <li><p class="fala"><span class="quem">Você</span> <span>Dinno, o que chegou de importante hoje?</span></p></li>
+          <li><p class="fala"><span class="quem">Dinno</span> <span>Três e-mails. O da contabilidade pede o recibo de novembro até sexta.</span></p></li>
+          <li><p class="fala"><span class="quem">Você</span> <span>Responde que eu mando amanhã.</span></p></li>
+          <li><p class="fala"><span class="quem">Dinno</span> <span>Escrevi a resposta. Posso enviar?</span></p></li>
+          <li><p class="fala"><span class="quem">Você</span> <span>Pode. E me lembra do aluguel dia 10.</span></p></li>
+          <li><p class="fala"><span class="quem">Dinno</span> <span>Enviado. No dia 10, de manhã, eu te aviso.</span></p></li>
+        </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Parada 2: os ícones são fósseis gravados na terra -->
+    <section id="faz" class="secao" data-parada="2" data-lado="E" data-gestos="apontar,apresentar">
+      <div class="lugar-dino" aria-hidden="true"></div>
+      <div class="painel terra">
+        <h2>O que ele faz por você</h2>
+        <div class="cartao">
+        <ul class="tarefas">
+          <li><svg data-fossil="concha" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 12.2a1.2 1.2 0 1 1-1.6-1.5 2.6 2.6 0 0 1 3.6 2.4 4 4 0 0 1-4.6 3.8 5.4 5.4 0 0 1-4.6-6 6.8 6.8 0 0 1 7.2-5.8 8 8 0 0 1 7 8.2"/><path d="M14.2 4.9l-.6 3M18.4 8.2l-2.4 1.6M20 12.9h-3"/></svg><h3>E-mails</h3><p>Lê, resume e responde. Só envia com o seu ok.</p></li>
+          <li><svg data-fossil="folha" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.3 21c-.6-6 .4-12-.9-18"/><path d="M12.1 18c-2.8.2-4.8-.9-6-2.8M12.1 18c2.8.2 4.8-.9 6-2.8M11.9 14.1c-2.4.1-4-.9-5-2.4M11.9 14.1c2.4.1 4-.9 5-2.4M11.7 10.2c-1.9 0-3-.8-3.8-2M11.7 10.2c1.9 0 3-.8 3.8-2M11.5 6.6c-1.2 0-1.9-.5-2.4-1.2M11.5 6.6c1.2 0 1.9-.5 2.4-1.2"/></svg><h3>Agenda e lembretes</h3><p>Avisa dos compromissos e cobra as contas do mês.</p></li>
+          <li><svg data-fossil="trilobita" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c4 0 6 2.4 6 6.8C18 16 15 21 12 21s-6-5-6-11.2C6 5.4 8 3 12 3z"/><path d="M6.4 8.6c2.2-1.6 9-1.6 11.2 0M9.6 8v12M14.4 8v12M6.6 12h10.8M7.2 15h9.6M8.4 18h7.2"/></svg><h3>Usa o computador</h3><p>Abre programas e sites, clica e preenche para você.</p></li>
+          <li><svg data-fossil="peixe" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h15M3 12c1-2.8 3-3.8 5-3.4M3 12c1 2.8 3 3.8 5 3.4M10.5 8.2c-1 2.4-1 5.2 0 7.6M13.2 8.6c-.9 2.2-.9 4.6 0 6.8M15.8 9.4c-.6 1.6-.6 3.6 0 5.2M18 12l3-3.4M18 12l3 3.4"/><circle cx="5.6" cy="11.2" r=".6"/></svg><h3>Pesquisa</h3><p>Procura na internet e responde com o que achou.</p></li>
+          <li><svg data-fossil="osso" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 14.4l7.2-7.2a2.1 2.1 0 1 1 2.9-.3 2.1 2.1 0 1 1-.3 2.9l-7.2 7.2a2.1 2.1 0 1 1-2.9.3 2.1 2.1 0 1 1 .3-2.9z"/></svg><h3>Programa</h3><p>Muda os seus projetos e cria sites novos.</p></li>
+          <li><svg data-fossil="cranio" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13.2C3 8.9 6.2 6 11 6c5 0 8.2 2.1 10 6l-1.1 2.2H9.4l-2.8 3C4.4 17.2 3 15.5 3 13.2z"/><circle cx="9" cy="10.4" r="1.7"/><path d="M10.6 14.2l.7 1.6.7-1.6.7 1.6.7-1.6.7 1.6.7-1.6.7 1.6.7-1.6"/></svg><h3>Estuda com você</h3><p>Explica o que está na sua tela e treina o seu inglês.</p></li>
+        </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Parada 3 -->
+    <section id="como" class="secao" data-parada="3" data-lado="E" data-gestos="pensar,apresentar">
+      <div class="lugar-dino" aria-hidden="true"></div>
+      <div class="painel terra">
+        <h2>Trabalha com a IA que você já tem</h2>
+        <div class="cartao">
+        <ul class="pontos">
+          <li><svg data-fossil="concha" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 12.2a1.2 1.2 0 1 1-1.6-1.5 2.6 2.6 0 0 1 3.6 2.4 4 4 0 0 1-4.6 3.8 5.4 5.4 0 0 1-4.6-6 6.8 6.8 0 0 1 7.2-5.8 8 8 0 0 1 7 8.2"/><path d="M14.2 4.9l-.6 3M18.4 8.2l-2.4 1.6M20 12.9h-3"/></svg><div><h3>Sua IA, seu plano</h3><p>Usa a sua conta do Claude, do ChatGPT ou do Grok. Você conecta uma vez e pronto.</p></div></li>
+          <li><svg data-fossil="trilobita" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c4 0 6 2.4 6 6.8C18 16 15 21 12 21s-6-5-6-11.2C6 5.4 8 3 12 3z"/><path d="M6.4 8.6c2.2-1.6 9-1.6 11.2 0M9.6 8v12M14.4 8v12M6.6 12h10.8M7.2 15h9.6M8.4 18h7.2"/></svg><div><h3>Pede antes de mexer</h3><p>Antes de clicar, digitar ou enviar, ele conta o plano e espera o seu “pode”.</p></div></li>
+          <li><svg data-fossil="osso" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 14.4l7.2-7.2a2.1 2.1 0 1 1 2.9-.3 2.1 2.1 0 1 1-.3 2.9l-7.2 7.2a2.1 2.1 0 1 1-2.9.3 2.1 2.1 0 1 1 .3-2.9z"/></svg><div><h3>Mora no seu computador</h3><p>Roda no Mac e no Windows, com uma voz natural gerada no próprio computador.</p></div></li>
+        </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Parada 4: o túnel. Sem texto: só o Dinno atravessando para o outro poço -->
+    <section id="travessia" class="secao secao-presa" data-parada="4" data-lado="T" aria-hidden="true">
+      <div class="presa"></div>
+    </section>
+
+    <!-- Parada 5: o outro poço, à direita -->
+    <section id="custo" class="secao secao-direita" data-parada="5" data-lado="D" data-gestos="apontar,apresentar">
+      <div class="painel terra">
+        <h2>Um funcionário pessoal, sem folha de pagamento</h2>
+        <div class="cartao">
+        <table class="comparacao">
+          <thead><tr><th scope="col"><span class="sr">Comparação</span></th><th scope="col">Assistente contratado</th><th scope="col">Dinno</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Horário</th><td>Comercial</td><td>Sempre que o computador estiver ligado</td></tr>
+            <tr><th scope="row">Custo</th><td>Salário todo mês</td><td>A licença do Dinno e o plano de IA que você já tem</td></tr>
+            <tr><th scope="row">Férias</th><td>30 dias por ano</td><td>Nenhuma</td></tr>
+            <tr><th scope="row">Começa</th><td>Depois da contratação</td><td>No dia em que você instala</td></tr>
+          </tbody>
+        </table>
+        <a class="btn btn-fantasma btn-pequeno" href="#preco">Ver o preço</a>
+        </div>
+      </div>
+      <div class="lugar-dino" aria-hidden="true"></div>
+    </section>
+
+    <!-- Parada 6 -->
+    <section id="conexoes" class="secao secao-direita" data-parada="6" data-lado="D" data-gestos="apontar,apresentar">
+      <div class="painel terra">
+        <h2>Conecta com o que você já usa</h2>
+        <div class="cartao">
+        <div class="grupos">
+          <div>
+            <h3>Cérebro</h3>
+            <ul class="chips"><li>Claude</li><li>ChatGPT</li><li>Grok</li></ul>
+          </div>
+          <div>
+            <h3>Trabalho</h3>
+            <ul class="chips"><li>Outlook</li><li>Google Agenda</li><li>Notion Calendar</li></ul>
+          </div>
+          <div>
+            <h3>No computador</h3>
+            <ul class="chips"><li>Chrome</li><li>Pastas e arquivos</li><li>Qualquer programa</li></ul>
+          </div>
+        </div>
+        </div>
+      </div>
+      <div class="lugar-dino" aria-hidden="true"></div>
+    </section>
+
+    <!-- Parada 7: o veio de ouro; o preço fica em ouro na terra -->
+    <section id="preco" class="secao secao-direita" data-parada="7" data-lado="D" data-gestos="apresentar,acenar" data-ouro>
+      <div class="painel terra">
+        <h2>Quanto custa</h2>
+        <div class="cartao">
+        <div class="plano">
+          <div class="plano-cartao">
+            <h3>Licença do Dinno</h3>
+            <p class="preco" data-preco data-ouro-texto>Preço de lançamento em breve</p>
+            <p class="preco-nota" data-preco-nota hidden></p>
+            <ul class="inclui" data-inclui>
+              <li>Assistente por voz em português</li>
+              <li>Mac e Windows</li>
+              <li>Conecta Claude, ChatGPT ou Grok</li>
+              <li data-atualizacoes hidden></li>
+              <li>7 dias para desistir, com o dinheiro de volta</li>
+            </ul>
+            <a class="btn btn-largo" href="#" data-cta-plano>Entrar na lista</a>
+          </div>
+          <div class="requisitos">
+            <h3>Você precisa de</h3>
+            <ul>
+              <li>Um Mac ou um computador com Windows</li>
+              <li>O Google Chrome, para o Dinno ouvir você</li>
+              <li>Um microfone</li>
+              <li>Uma conta do Claude, do ChatGPT ou do Grok</li>
+            </ul>
+            <p class="nota">A IA é paga à parte, no plano que você já tem.</p>
+          </div>
+        </div>
+        </div>
+      </div>
+      <div class="lugar-dino" aria-hidden="true"></div>
+    </section>
+
+    <!-- Parada 8: o fundo da mina -->
+    <section id="duvidas" class="secao secao-direita" data-parada="8" data-lado="D" data-gestos="pensando,apresentar">
+      <div class="painel terra">
+        <h2>Dúvidas</h2>
+        <div class="cartao">
+        <div class="faq">
+          <details>
+            <summary>Preciso pagar a IA à parte?</summary>
+            <p>Sim. O Dinno usa a sua conta do Claude, do ChatGPT ou do Grok, e você continua pagando o seu plano direto para a empresa da IA.</p>
+          </details>
+          <details>
+            <summary>Ele faz coisas no meu computador sem perguntar?</summary>
+            <p>Não. Antes de clicar, digitar, enviar um e-mail ou mudar um arquivo, ele diz o que vai fazer e espera você dizer “pode”.</p>
+          </details>
+          <details>
+            <summary>Para onde vão os meus dados?</summary>
+            <p>O que você pede vai para a empresa da IA que você escolheu, para ela responder, e a sua voz é reconhecida pelo Google Chrome. O Dinno não guarda gravações e não cria arquivos de registro no seu computador.</p>
+          </details>
+          <details>
+            <summary>Funciona no Windows?</summary>
+            <p>Sim, no Windows e no Mac. Nos dois, o Google Chrome precisa estar instalado.</p>
+          </details>
+          <details>
+            <summary>Posso desistir da compra?</summary>
+            <p>Pode. Em até 7 dias depois da compra você pede o reembolso e recebe o dinheiro de volta.</p>
+          </details>
+          <details data-so-lista>
+            <summary>Quando dá para baixar?</summary>
+            <p>O Dinno está nos últimos testes. Entre na lista e avisamos você assim que der para baixar.</p>
+          </details>
+        </div>
+        </div>
+      </div>
+      <div class="lugar-dino" aria-hidden="true"></div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="rodape-topo">
+      <img src="marca/dinno-logo-escuro.webp" alt="Dinno" width="174" height="51" />
+      <nav aria-label="Rodapé">
+        <a href="#sobre">Como funciona</a>
+        <a href="#faz">O que ele faz</a>
+        <a href="#conexoes">Conexões</a>
+        <a href="#preco">Preço</a>
+        <a href="#duvidas">Dúvidas</a>
+        <a href="#" data-link="termosUrl" hidden>Termos de uso</a>
+        <a href="#" data-link="privacidadeUrl" hidden>Privacidade</a>
+        <a href="#" data-email hidden>Suporte</a>
+      </nav>
+    </div>
+    <p class="rodape-fino">© <span data-ano>2026</span> Muller &amp; Co. Engineering. All rights reserved.</p>
+  </footer>
+
+  <dialog id="registro" class="vidro vidro-ceu" aria-labelledby="registro-titulo">
+    <form method="dialog" class="registro-form" novalidate>
+      <button class="fechar" type="submit" value="cancelar" aria-label="Fechar" formnovalidate>×</button>
+      <h2 id="registro-titulo">Entre na lista do Dinno</h2>
+      <p class="registro-sub">Deixe seu e-mail e avisamos quando o Dinno estiver pronto para baixar.</p>
+      <label>Nome <input name="nome" autocomplete="name" /></label>
+      <label>E-mail <input name="email" type="email" autocomplete="email" required /></label>
+      <fieldset>
+        <legend>Seu computador</legend>
+        <label class="opcao"><input type="radio" name="sistema" value="mac" checked /> Mac</label>
+        <label class="opcao"><input type="radio" name="sistema" value="windows" /> Windows</label>
+        <label class="opcao"><input type="radio" name="sistema" value="os-dois" /> Os dois</label>
+      </fieldset>
+      <label>IA que você usa
+        <select name="ia">
+          <option value="claude">Claude</option>
+          <option value="chatgpt">ChatGPT</option>
+          <option value="grok">Grok</option>
+          <option value="nenhuma">Ainda não tenho</option>
+        </select>
+      </label>
+      <label class="opcao"><input type="checkbox" name="beta" /> Quero ser chamado para testar antes</label>
+      <label class="opcao"><input type="checkbox" name="aceite" required /> Aceito receber e-mails sobre o Dinno. Dá para sair quando quiser.</label>
+      <p class="registro-msg" role="status" aria-live="polite"></p>
+      <button class="btn btn-largo" type="submit" value="enviar" data-enviar>Entrar na lista</button>
+    </form>
+  </dialog>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
